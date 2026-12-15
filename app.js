@@ -4,9 +4,8 @@
   let quoteIdx = 0;
   let activeCategory = "all";
   let activeView = "grid";
-  let modalState = { type: null, index: 0 };
+  let modalState = { type: null, index: 0, plateIndex: 0 };
 
-  // Architectural SVG Drawing Plates (SoA / Mass Studies editorial line drawings)
   function getArchitecturalSVG(type) {
     const common = `viewBox="0 0 640 480" xmlns="http://www.w3.org/2000/svg"`;
     switch (type) {
@@ -23,7 +22,6 @@
               <line x1="0" y1="240" x2="640" y2="240"/><line x1="0" y1="320" x2="640" y2="320"/>
               <line x1="0" y1="400" x2="640" y2="400"/>
             </g>
-            <!-- 5 School Masses -->
             <g fill="#FFFFFF" stroke="#141413" stroke-width="1.6">
               <rect x="96" y="88" width="128" height="72"/>
               <rect x="256" y="76" width="144" height="68"/>
@@ -31,29 +29,20 @@
               <rect x="112" y="296" width="160" height="76"/>
               <rect x="376" y="284" width="168" height="88"/>
             </g>
-            <!-- Open Public Courtyard -->
             <rect x="224" y="176" width="192" height="96" fill="none" stroke="#141413" stroke-width="1" stroke-dasharray="4 4"/>
-            <text x="320" y="228" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#141413">OPEN COURTYARD / COMMONNESS</text>
-            <!-- Student Flow (Black) -->
+            <text x="320" y="228" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#141413">CONTOUR &amp; SITE 3D BASE</text>
             <path d="M 160 160 L 160 296 M 320 144 L 320 176 M 488 180 L 488 284" fill="none" stroke="#141413" stroke-width="1.5"/>
-            <!-- Public Flow (Swiss Red) -->
             <path d="M 48 224 L 224 224 M 416 224 L 592 224" fill="none" stroke="#D9381E" stroke-width="2"/>
             <circle cx="224" cy="224" r="4" fill="#D9381E"/>
             <circle cx="416" cy="224" r="4" fill="#D9381E"/>
-            <text x="60" y="212" font-family="IBM Plex Mono, monospace" font-size="10" fill="#D9381E">PUBLIC FLOW →</text>
-            <text x="104" y="106" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#555">BLDG.01</text>
-            <text x="264" y="94" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#555">BLDG.02</text>
-            <text x="440" y="114" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#555">BLDG.03</text>
-            <text x="120" y="314" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#555">BLDG.04</text>
-            <text x="384" y="302" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#555">BLDG.05</text>
-            <text x="32" y="452" font-family="IBM Plex Mono, monospace" font-size="10" fill="#777">DIAGRAM / SEPARATED STUDENT &amp; PUBLIC CIRCULATION · 5 UNITS</text>
+            <text x="58" y="212" font-family="IBM Plex Mono, monospace" font-size="10" fill="#D9381E">DRONE / PLAN REF →</text>
+            <text x="32" y="452" font-family="IBM Plex Mono, monospace" font-size="10" fill="#777">LIGAON PRACTICE / PRECISION SKETCHUP CONTOUR &amp; SURROUNDING MODEL</text>
           </svg>`;
 
       case "housing-diagram":
         return `
           <svg ${common}>
             <rect width="640" height="480" fill="#EFEFEA"/>
-            <!-- Isometric Housing Cluster -->
             <g stroke="#141413" stroke-width="1.4" fill="#FFFFFF">
               <polygon points="140,260 220,214 300,260 220,306"/>
               <polygon points="140,260 220,306 220,166 140,120" fill="#F8F8F4"/>
@@ -65,20 +54,19 @@
               <polygon points="420,348 520,290 520,134 420,192" fill="#E6E6DF"/>
               <polygon points="320,134 420,76 520,134 420,192" fill="#FFFFFF"/>
             </g>
-            <!-- Floor Plates Lines -->
             <g stroke="#8A8A82" stroke-width="0.9">
               <line x1="140" y1="155" x2="220" y2="201"/><line x1="140" y1="190" x2="220" y2="236"/>
               <line x1="140" y1="225" x2="220" y2="271"/>
               <line x1="320" y1="173" x2="420" y2="231"/><line x1="320" y1="212" x2="420" y2="270"/>
               <line x1="320" y1="251" x2="420" y2="309"/>
             </g>
-            <!-- Red datum connector -->
             <line x1="220" y1="306" x2="420" y2="348" stroke="#D9381E" stroke-width="1.6" stroke-dasharray="5 4"/>
             <circle cx="320" cy="327" r="4.5" fill="#D9381E"/>
-            <text x="32" y="452" font-family="IBM Plex Mono, monospace" font-size="10" fill="#666">AXONOMETRIC STUDY / COLLECTIVE HOUSING MASS &amp; COURTYARD DATUM</text>
+            <text x="32" y="452" font-family="IBM Plex Mono, monospace" font-size="10" fill="#666">HAEAN PRACTICE / GOYANG CHANGNEUNG S16 STUDY MODEL &amp; CONTOUR CAD</text>
           </svg>`;
 
       case "site-diagram":
+      default:
         return `
           <svg ${common}>
             <rect width="640" height="480" fill="#181817"/>
@@ -88,7 +76,6 @@
               <line x1="160" y1="0" x2="160" y2="480"/><line x1="320" y1="0" x2="320" y2="480"/>
               <line x1="480" y1="0" x2="480" y2="480"/>
             </g>
-            <!-- Structural Columns -->
             <g fill="none" stroke="#F0F0EB" stroke-width="1.6">
               <rect x="148" y="108" width="24" height="24"/>
               <rect x="308" y="108" width="24" height="24"/>
@@ -97,7 +84,6 @@
               <rect x="308" y="348" width="24" height="24"/>
               <rect x="468" y="348" width="24" height="24"/>
             </g>
-            <!-- Electrical Conduit / Service Lines in Red -->
             <path d="M 160 120 L 240 120 L 240 240 L 400 240 L 400 360 L 480 360" fill="none" stroke="#D9381E" stroke-width="2"/>
             <circle cx="240" cy="240" r="5" fill="#D9381E"/>
             <circle cx="400" cy="240" r="5" fill="#D9381E"/>
@@ -105,70 +91,43 @@
             <text x="320" y="92" font-family="IBM Plex Mono, monospace" font-size="10" fill="#A0A098">GRID X2</text>
             <text x="480" y="92" font-family="IBM Plex Mono, monospace" font-size="10" fill="#A0A098">GRID X3</text>
             <text x="252" y="232" font-family="IBM Plex Mono, monospace" font-size="10" fill="#D9381E">CONDUIT / MEP NODE</text>
-            <text x="32" y="452" font-family="IBM Plex Mono, monospace" font-size="10" fill="#9A9A92">TECTONIC OVERLAY / DRAWING TO 1:1 CONSTRUCTION SITE REALIZATION</text>
-          </svg>`;
-
-      case "street-diagram":
-      default:
-        return `
-          <svg ${common}>
-            <rect width="640" height="480" fill="#F4F4EF"/>
-            <!-- Section Cut: Outside - Threshold - Inside - Courtyard -->
-            <line x1="40" y1="340" x2="600" y2="340" stroke="#141413" stroke-width="2.2"/>
-            <!-- Building Section Envelope -->
-            <path d="M 150 340 L 150 160 L 280 160 L 280 260 L 380 260 L 380 130 L 520 130 L 520 340" fill="none" stroke="#141413" stroke-width="2"/>
-            <!-- Room Divisions -->
-            <line x1="150" y1="250" x2="280" y2="250" stroke="#141413" stroke-width="1.2"/>
-            <line x1="380" y1="220" x2="520" y2="220" stroke="#141413" stroke-width="1.2"/>
-            <!-- Street penetrating through courtyard -->
-            <path d="M 52 326 L 260 326 L 310 296 L 390 296 L 560 326" fill="none" stroke="#D9381E" stroke-width="2"/>
-            <polygon points="560,326 548,320 550,331" fill="#D9381E"/>
-            <!-- Labels -->
-            <text x="72" y="314" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#D9381E">OUTSIDE</text>
-            <text x="296" y="244" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#141413">THRESHOLD / COURT</text>
-            <text x="424" y="182" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#141413">ROOM (방)</text>
-            <text x="190" y="210" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#141413">ROOM (방)</text>
-            <text x="32" y="452" font-family="IBM Plex Mono, monospace" font-size="10" fill="#666">SECTION STUDY / A STREET WANTS TO BE A BUILDING (INSIDE · BETWEEN · OUTSIDE)</text>
+            <text x="32" y="452" font-family="IBM Plex Mono, monospace" font-size="10" fill="#9A9A92">FIELD TECTONICS / DRAWING TO 1:1 CONSTRUCTION SITE REALIZATION</text>
           </svg>`;
     }
   }
 
-  function renderPlateHTML(work) {
-    if (work.image) {
-      return `<img src="${work.image}" alt="${work.title}" loading="lazy" onerror="this.outerHTML = window.__fallbackSVG('${work.svgType}')" />`;
+  function renderCardPlate(work) {
+    if (work.plates && work.plates.length) {
+      const p = work.plates[0];
+      const cls = p.fitTop ? "fit-top" : "";
+      return `<img src="${p.src}" alt="${work.title}" class="${cls}" loading="lazy" />`;
     }
     return getArchitecturalSVG(work.svgType);
   }
 
-  window.__fallbackSVG = getArchitecturalSVG;
-
-  // Live Seoul KST Clock
   function updateClock() {
     const el = document.getElementById("seoulClock");
     if (!el) return;
     try {
-      const now = new Date();
       const fmt = new Intl.DateTimeFormat("en-GB", {
         timeZone: "Asia/Seoul",
         hour: "2-digit",
         minute: "2-digit",
         second: "2-digit",
         hour12: false,
-      }).format(now);
+      }).format(new Date());
       el.textContent = `SEOUL ${fmt} KST`;
     } catch {
       el.textContent = "SEOUL KST";
     }
   }
 
-  // Masthead Quote Cycle
   function renderQuote() {
     const q = DATA.quotes[quoteIdx];
     document.getElementById("mastheadQuote").textContent = q.text;
     document.getElementById("mastheadQuoteSrc").textContent = q.source;
   }
 
-  // Filtered Works
   function getFilteredWorks() {
     if (activeCategory === "all") return DATA.works;
     return DATA.works.filter((w) => w.category === activeCategory);
@@ -183,11 +142,16 @@
     gridEl.innerHTML = list
       .map((w) => {
         const realIdx = DATA.works.findIndex((x) => x.code === w.code);
+        const plateBadge =
+          w.plates && w.plates.length > 1
+            ? `<span class="plate-count">${w.plates.length} PLATES</span>`
+            : "";
         return `
           <article class="work-card" data-work-idx="${realIdx}" tabindex="0" role="button" aria-label="${w.title} 상세 보기">
             <div class="work-plate">
-              ${renderPlateHTML(w)}
+              ${renderCardPlate(w)}
               <span class="plate-tag">${w.typology}</span>
+              ${plateBadge}
               <span class="plate-scale">${w.scale}</span>
             </div>
             <div class="work-meta">
@@ -200,7 +164,7 @@
               <p class="work-summary">${w.summary}</p>
               <div class="work-foot">
                 <span>${w.office}</span>
-                <span>VIEW MONOGRAPH →</span>
+                <span>MONOGRAPH →</span>
               </div>
             </div>
           </article>
@@ -234,7 +198,7 @@
     }
 
     document.querySelectorAll("[data-work-idx]").forEach((el) => {
-      const open = () => openModal("work", Number(el.dataset.workIdx));
+      const open = () => openModal("work", Number(el.dataset.workIdx), 0);
       el.addEventListener("click", open);
       el.addEventListener("keydown", (e) => {
         if (e.key === "Enter" || e.key === " ") {
@@ -267,7 +231,7 @@
       .join("");
 
     grid.querySelectorAll("[data-journal-idx]").forEach((el) => {
-      const open = () => openModal("journal", Number(el.dataset.journalIdx));
+      const open = () => openModal("journal", Number(el.dataset.journalIdx), 0);
       el.addEventListener("click", open);
       el.addEventListener("keydown", (e) => {
         if (e.key === "Enter" || e.key === " ") {
@@ -278,8 +242,52 @@
     });
   }
 
-  function openModal(type, index) {
-    modalState = { type, index };
+  function renderModalPlate(work, plateIndex) {
+    const wrap = document.getElementById("modalPlateWrap");
+    if (!wrap) return;
+
+    if (work.plates && work.plates.length) {
+      const activePlate = work.plates[plateIndex] || work.plates[0];
+      const containCls = activePlate.containDefault ? "is-contain" : "";
+      const thumbBtns =
+        work.plates.length > 1
+          ? `<div class="plate-thumbs">
+              ${work.plates
+                .map(
+                  (_, i) =>
+                    `<button type="button" class="plate-thumb-btn ${i === plateIndex ? "active" : ""}" data-pidx="${i}">PLATE 0${i + 1}</button>`
+                )
+                .join("")}
+            </div>`
+          : "";
+
+      wrap.innerHTML = `
+        <div class="modal-plate ${containCls}" id="modalPlateBox" title="클릭하여 전체 도면/이미지 확대 전환">
+          <img src="${activePlate.src}" alt="${activePlate.caption}" />
+        </div>
+        <div class="modal-plate-bar">
+          <span class="plate-caption">${activePlate.caption} (클릭: 확대/축소)</span>
+          ${thumbBtns}
+        </div>
+      `;
+
+      document.getElementById("modalPlateBox").addEventListener("click", function () {
+        this.classList.toggle("is-contain");
+      });
+
+      wrap.querySelectorAll(".plate-thumb-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          modalState.plateIndex = Number(btn.dataset.pidx);
+          renderModalPlate(work, modalState.plateIndex);
+        });
+      });
+    } else {
+      wrap.innerHTML = `<div class="modal-plate">${getArchitecturalSVG(work.svgType)}</div>`;
+    }
+  }
+
+  function openModal(type, index, plateIndex) {
+    modalState = { type, index, plateIndex: plateIndex || 0 };
     const backdrop = document.getElementById("detailModal");
     const codeEl = document.getElementById("modalCode");
     const bodyEl = document.getElementById("modalBody");
@@ -292,9 +300,9 @@
           <h2 class="modal-title" id="modalTitle">${w.title}</h2>
           <div class="modal-subtitle">${w.titleEn}</div>
         </div>
-        <div class="modal-plate">${renderPlateHTML(w)}</div>
+        <div class="modal-plate-wrap" id="modalPlateWrap"></div>
         <div class="modal-spec-grid">
-          <div class="modal-spec-cell"><span class="modal-spec-k">ORGANIZATION / CONTEXT</span>${w.office}</div>
+          <div class="modal-spec-cell"><span class="modal-spec-k">CONTEXT / OFFICE</span>${w.office}</div>
           <div class="modal-spec-cell"><span class="modal-spec-k">LOCATION</span>${w.location}</div>
           <div class="modal-spec-cell"><span class="modal-spec-k">PERIOD</span>${w.period}</div>
           <div class="modal-spec-cell"><span class="modal-spec-k">ROLE &amp; OUTPUT</span>${w.role}</div>
@@ -304,10 +312,11 @@
           ${w.paragraphs.map((p) => `<p>${p}</p>`).join("")}
         </div>
         <div>
-          <div class="datum-label">KEY DELIVERABLES &amp; NOTES</div>
+          <div class="datum-label">KEY DELIVERABLES &amp; ARCHIVE NOTES</div>
           <ul class="modal-list">${w.deliverables.map((d) => `<li>${d}</li>`).join("")}</ul>
         </div>
       `;
+      renderModalPlate(w, modalState.plateIndex);
     } else {
       const j = DATA.journals[index];
       codeEl.textContent = `${j.code} / ${j.tag} · ${j.date}`;
@@ -349,7 +358,7 @@
     if (!modalState.type) return;
     const len = modalState.type === "work" ? DATA.works.length : DATA.journals.length;
     const nextIdx = (modalState.index + delta + len) % len;
-    openModal(modalState.type, nextIdx);
+    openModal(modalState.type, nextIdx, 0);
   }
 
   function showToast(msg) {
@@ -369,6 +378,17 @@
     renderQuote();
     renderWorks();
     renderJournals();
+
+    const heroPlate = document.getElementById("heroFeaturePlate");
+    if (heroPlate) {
+      heroPlate.addEventListener("click", () => openModal("work", 0, 0));
+      heroPlate.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          openModal("work", 0, 0);
+        }
+      });
+    }
 
     document.getElementById("nextQuoteBtn").addEventListener("click", () => {
       quoteIdx = (quoteIdx + 1) % DATA.quotes.length;
