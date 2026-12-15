@@ -2,7 +2,8 @@
   const DATA = window.MINATELIER_DATA;
   const appEl = document.getElementById("appView");
 
-  let lobbyFeaturedIdx = 0;
+  let lobbyFeaturedIdx = 2; // Default lobby plate: 03 Interstitial Threshold or 02 Continuity of Context (idx 1)
+  lobbyFeaturedIdx = 1;
   let worksFilter = "all";
   let worksViewMode = "grid";
 
@@ -55,6 +56,12 @@
     return { section: parts[0] || "home", id: parts[1] || null };
   }
 
+  function bindZoomables() {
+    document.querySelectorAll("[data-zoom-src]").forEach((el) => {
+      el.addEventListener("click", () => openLightbox(el.dataset.zoomSrc, el.dataset.zoomCap || "PLATE"));
+    });
+  }
+
   /* =========================================================
      DEPTH 0: ARCHITECTURAL LOBBY (#/)
   ========================================================= */
@@ -65,11 +72,11 @@
       <section class="lobby-grid">
         <div class="lobby-left">
           <div class="lobby-top">
-            <div class="datum-label">ARCHITECTURAL PORTFOLIO · KIM SUNMIN</div>
+            <div class="datum-label">ARCHITECTURAL PORTFOLIO · KIM SEON MIN (2023–2027)</div>
             <h1 class="lobby-title">CONCEPT IS<br />THE ACT OF<br />REALIZATION.</h1>
             <p class="lobby-lead">
-              공주대학교 건축학과 5학년 김선민의 건축 아카이브 <strong>MINATELIER</strong>.<br />
-              아래 4개의 메뉴를 통해 건축관, 작품, 실무 성장기, 리서치 안으로 들어가 보세요.
+              <strong>MY DIFFERENCE: 모형과 구현 행위로 설득하는 건축.</strong><br />
+              모든 프로젝트는 1장(메인) → 2장(컨셉·대상지·리서치) → 3장(렌더링·평단면·최종 모형)의 동일한 기본 골격으로 구성됩니다.
             </p>
           </div>
 
@@ -83,16 +90,16 @@
               <span class="portal-arrow">ENTER →</span>
             </a>
 
-            <a href="#/works" class="portal-row" data-preview="0">
+            <a href="#/works" class="portal-row" data-preview="1">
               <span class="portal-num">02</span>
               <div class="portal-main">
                 <strong>WORKS [04]</strong>
-                <span>포트폴리오 작품 결과물 — 천안역 · 신부동 · 토로시아제 · 옥인동 STAY</span>
+                <span>01 졸업전시(2027) · 02 Continuity of Context · 03 Interstitial Threshold · 04 Contour Sequence</span>
               </div>
               <span class="portal-arrow">ENTER →</span>
             </a>
 
-            <a href="#/experience" class="portal-row" data-preview="1">
+            <a href="#/experience" class="portal-row" data-preview="2">
               <span class="portal-num">03</span>
               <div class="portal-main">
                 <strong>EXPERIENCE [CV]</strong>
@@ -101,41 +108,41 @@
               <span class="portal-arrow">ENTER →</span>
             </a>
 
-            <a href="#/extrawork" class="portal-row" data-preview="2">
+            <a href="#/extrawork" class="portal-row" data-preview="0">
               <span class="portal-num">04</span>
               <div class="portal-main">
                 <strong>EXTRAWORK [04]</strong>
-                <span>작품 밖의 건축적 태도 — 루이스 칸 노트 · 크리틱 로그 · 동아리 · 2027 도서관</span>
+                <span>Competition (Call of the Sea) · Physical Model Study · Louis Kahn Notes · Club</span>
               </div>
               <span class="portal-arrow">ENTER →</span>
             </a>
           </div>
 
           <div class="lobby-foot">
-            <span>HAEAN · SEJONG EUNA · LIGAON · SITE</span>
+            <span>BASE: 3D RENDERING / DIFFERENCE: PHYSICAL MODEL</span>
             <a href="#/contact" style="color:var(--red);font-weight:600">CONTACT →</a>
           </div>
         </div>
 
         <div class="lobby-right">
           <a href="#/works/${feat.code}" class="lobby-stage" id="lobbyStageLink">
-            <img id="lobbyStageImg" src="${feat.plates[0].src}" alt="${feat.title}" />
+            <img id="lobbyStageImg" src="${feat.coverImg}" alt="${feat.title}" />
             <div class="lobby-stage-bar">
               <div>
                 <span class="lobby-stage-code" id="lobbyStageCode">${feat.code} / ${feat.typology} · ${feat.year}</span>
                 <span class="lobby-stage-title" id="lobbyStageTitle">${feat.title}</span>
               </div>
-              <span class="lobby-stage-cta">OPEN PROJECT →</span>
+              <span class="lobby-stage-cta">OPEN 3-SPREAD →</span>
             </div>
           </a>
 
-          <div class="lobby-switcher" id="lobbySwitcher">
+          <div class="lobby-switcher">
             ${DATA.works
               .map(
                 (w, i) => `
               <button type="button" class="lobby-sw-btn ${i === lobbyFeaturedIdx ? "active" : ""}" data-lidx="${i}">
                 <span>${w.code} · ${w.year}</span>
-                <strong>${w.title.split("—")[0].trim()}</strong>
+                <strong>${w.title.replace(/\s*\(\d{4}\)/, "")}</strong>
               </button>
             `
               )
@@ -149,7 +156,7 @@
       lobbyFeaturedIdx = idx;
       const w = DATA.works[idx];
       document.getElementById("lobbyStageLink").href = `#/works/${w.code}`;
-      document.getElementById("lobbyStageImg").src = w.plates[0].src;
+      document.getElementById("lobbyStageImg").src = w.coverImg;
       document.getElementById("lobbyStageImg").alt = w.title;
       document.getElementById("lobbyStageCode").textContent = `${w.code} / ${w.typology} · ${w.year}`;
       document.getElementById("lobbyStageTitle").textContent = w.title;
@@ -187,6 +194,17 @@
         </div>
       </div>
 
+      <div class="framework-banner">
+        <div class="fw-cell">
+          <span class="fw-k">PORTFOLIO BASE</span>
+          <span class="fw-v">${DATA.framework.base}</span>
+        </div>
+        <div class="fw-cell">
+          <span class="fw-k">MY DIFFERENCE</span>
+          <span class="fw-v">${DATA.framework.difference}</span>
+        </div>
+      </div>
+
       <div class="about-spread">
         <div class="about-col-left">
           <div class="datum-label">ARCHITECTURAL STATEMENT</div>
@@ -196,21 +214,21 @@
             시설(Facility)은 그 공통된 바람(Desire)을 담는 그릇이며, 설계자는 그 바람을 대지분석·모형·도면·3D로 눈에 보이게 구현해 설득하는 사람입니다.
           </p>
           <p>
-            저는 <strong>광주 리가온건축</strong>에서 드론 사진과 평단면만으로 3주간 단독 정밀 모델링을 하며 정확한 기초 작업의 힘을 배웠고,
+            <strong>광주 리가온건축</strong>에서 드론 사진과 평단면만으로 3주간 단독 정밀 모델링을 하며 정확한 기초 작업의 힘을 배웠고,
             <strong>서울 해안건축</strong>에서 고양창릉 S16블록 공동주택 공모에 참여하며 빠른 구현과 피드백으로 협업하는 태도를 익혔습니다.
-            현재는 <strong>세종 EUNA</strong>에서 1/500·1/50 모형과 직접 손으로 만지는 인테리어 보수를 병행하며, 컨셉을 단어가 아닌 구현의 흔적으로 남기는 훈련을 이어가고 있습니다.
+            현재는 <strong>세종 EUNA</strong>에서 1/500·1/50 모형과 직접 손으로 만지는 인테리어 보수를 병행하며, 모든 프로젝트에 동일한 3단 골격과 모형 차별화를 쌓아가고 있습니다.
           </p>
           <div style="margin-top:24px;display:flex;gap:10px;flex-wrap:wrap">
-            <a href="#/works" class="swiss-btn swiss-btn-dark">작품 결과물 보기 (WORKS) →</a>
-            <a href="#/experience" class="swiss-btn">실무 성장기 보기 (EXPERIENCE) →</a>
-            <a href="#/extrawork/EX-01" class="swiss-btn">루이스 칸 이론 노트 읽기 →</a>
+            <a href="#/works" class="swiss-btn swiss-btn-dark">포트폴리오 작품 보기 (02 WORKS) →</a>
+            <a href="#/experience" class="swiss-btn">실무 성장기 (03 EXPERIENCE) →</a>
+            <a href="#/extrawork/EX-03" class="swiss-btn">루이스 칸 이론 노트 →</a>
           </div>
         </div>
 
         <div class="about-col-right">
           <div>
             <div class="datum-label">PROFILE SNAPSHOT</div>
-            <div class="spec-row"><span class="spec-k">NAME</span><span class="spec-v">김선민 (Kim Sunmin) · 건축설계</span></div>
+            <div class="spec-row"><span class="spec-k">NAME</span><span class="spec-v">김선민 (KIM SEON MIN) · 건축설계</span></div>
             <div class="spec-row"><span class="spec-k">EDUCATION</span><span class="spec-v">공주대학교 건축학과 5학년 재학 (2020–2028 졸업 예정)</span></div>
             <div class="spec-row"><span class="spec-k">PRACTICE</span><span class="spec-v">서울 해안건축 · 세종 EUNA · 광주 리가온 · 아파트 건설현장</span></div>
             <div class="spec-row"><span class="spec-k">TOOLS</span><span class="spec-v">SketchUp · AutoCAD · Rhino · Enscape/V-Ray · Adobe · Physical Model</span></div>
@@ -232,8 +250,8 @@
         </div>
         <div class="p3-cell">
           <span class="p3-num">P.03</span>
-          <h3>FAST FEEDBACK LOOP</h3>
-          <p>머릿속 고민에 머무르지 않고 모형과 다이어그램으로 가장 먼저 눈에 보이게 만들어 피드백으로 발전시키는 태도.</p>
+          <h3>DIFFERENCE IN MODEL</h3>
+          <p>3D 렌더링을 기본으로 하되, 물리적 모형과 단면 완성도 조절을 통해 공간의 진짜 설득력을 증명하는 태도.</p>
         </div>
       </div>
     `;
@@ -248,27 +266,33 @@
 
     const gridHTML = filtered
       .map((w) => {
-        const lead = w.plates[0];
-        const fitCls = lead.fitTop ? "fit-top" : "";
-        const badge = w.plates.length > 1 ? `${w.plates.length} PLATES` : "FULL PANEL";
+        const fitCls = w.coverFitTop ? "fit-top" : "";
+        const s2Ready = w.spread2.conceptStatus === "ready" || w.spread2.contextStatus === "ready";
+        const s3ModelReady = w.spread3.modelStatus === "ready";
         return `
           <a href="#/works/${w.code}" class="work-card">
             <div class="work-plate">
-              <img src="${lead.src}" alt="${w.title}" class="${fitCls}" loading="lazy" />
+              <img src="${w.coverImg}" alt="${w.title}" class="${fitCls}" loading="lazy" />
               <span class="plate-tag">${w.typology}</span>
-              <span class="plate-count">${badge}</span>
+              <span class="plate-count ${w.inDev ? "is-dev" : ""}">${w.tier}</span>
             </div>
             <div class="work-meta">
               <div class="work-meta-top">
                 <span class="work-code">${w.code}</span>
-                <span>${w.period} · ${w.site}</span>
+                <span>${w.year} · ${w.info.Location}</span>
               </div>
               <h2 class="work-title">${w.title}</h2>
-              <div class="work-title-en">${w.titleEn}</div>
+              <div class="work-title-en">${w.subtitleKo}</div>
               <p class="work-summary">${w.summary}</p>
+              <div class="framework-dots">
+                <span class="fw-dot ready">1. MAIN</span>
+                <span class="fw-dot ${s2Ready ? "ready" : ""}">2. CONCEPT·SITE</span>
+                <span class="fw-dot ${w.spread3.renderStatus === "ready" ? "ready" : ""}">3. RENDER·SEC</span>
+                <span class="fw-dot ${s3ModelReady ? "ready" : "diff"}">★ MODEL ${s3ModelReady ? "OK" : "DEV"}</span>
+              </div>
               <div class="work-foot">
-                <span>${w.scale}</span>
-                <span>ENTER MONOGRAPH →</span>
+                <span>3-SPREAD PORTFOLIO STRUCTURE</span>
+                <span>ENTER PROJECT →</span>
               </div>
             </div>
           </a>
@@ -280,7 +304,7 @@
       <div class="table-wrap">
         <table class="index-table">
           <thead>
-            <tr><th>NO.</th><th>YEAR</th><th>PROJECT TITLE</th><th>TYPOLOGY</th><th>SITE</th><th>PLATES</th><th>ROLE</th></tr>
+            <tr><th>NO.</th><th>YEAR</th><th>PROJECT TITLE</th><th>TYPOLOGY</th><th>TIER</th><th>LOCATION</th><th>MODEL STATUS</th></tr>
           </thead>
           <tbody>
             ${filtered
@@ -289,11 +313,11 @@
               <tr onclick="window.location.hash='#/works/${w.code}'">
                 <td class="idx-code">${w.code}</td>
                 <td class="idx-mono">${w.year}</td>
-                <td><strong>${w.title}</strong></td>
+                <td><strong>${w.title}</strong><br/><span style="font-size:12px;color:var(--ink-soft)">${w.subtitleKo}</span></td>
                 <td class="idx-mono">${w.typology}</td>
-                <td>${w.site}</td>
-                <td class="idx-mono">${w.plates.length} PLATES</td>
-                <td>${w.role}</td>
+                <td class="idx-mono">${w.tier}</td>
+                <td>${w.info.Location}</td>
+                <td class="idx-mono" style="color:${w.spread3.modelStatus === "ready" ? "var(--ink)" : "var(--red)"}">${w.spread3.modelStatus === "ready" ? "MODEL READY" : "MODEL TO DEVELOP"}</td>
               </tr>
             `
               )
@@ -306,16 +330,16 @@
     appEl.innerHTML = `
       <div class="subpage-bar">
         <div class="breadcrumb">
-          <a href="#/">MINATELIER</a> <span>/</span> <span class="bc-cur">02 WORKS</span>
+          <a href="#/">MINATELIER</a> <span>/</span> <span class="bc-cur">02 WORKS (2023–2027)</span>
         </div>
         <div class="controls-row">
           <div class="segmented" id="worksFilterGroup">
             ${[
-              ["all", "ALL"],
-              ["urban", "URBAN"],
-              ["cultural", "CULTURAL"],
-              ["competition", "COMPETITION"],
-              ["housing", "HOUSING"],
+              ["all", "ALL [04]"],
+              ["graduation", "01 GRAD"],
+              ["urban", "02 URBAN"],
+              ["cultural", "03 CULTURAL"],
+              ["housing", "04 HOUSING"],
             ]
               .map(([k, lbl]) => `<button type="button" class="seg-btn ${worksFilter === k ? "active" : ""}" data-cat="${k}">${lbl}</button>`)
               .join("")}
@@ -327,11 +351,14 @@
         </div>
       </div>
 
-      <div class="subpage-head">
-        <div>
-          <div class="datum-label">02 / WORKS — 포트폴리오 작품 결과물</div>
-          <h1>SELECTED WORKS [0${filtered.length}]</h1>
-          <p class="subpage-desc">각 작품을 클릭하면 전용 모노그래프 페이지로 들어가 멀티 플레이트·단면·도면 확대와 설계 설명을 볼 수 있습니다.</p>
+      <div class="framework-banner">
+        <div class="fw-cell">
+          <span class="fw-k">PORTFOLIO FRAMEWORK · 모든 프로젝트는 이 골격을 갖는다</span>
+          <span class="fw-v">1장 메인페이지(1–2p) → 2장 컨셉·대상지·리서치(3–4p) → 3장 렌더링·평단면·최종 모형(5–8p)</span>
+        </div>
+        <div class="fw-cell">
+          <span class="fw-k">MY DIFFERENCE</span>
+          <span class="fw-v">${DATA.framework.difference}</span>
         </div>
       </div>
 
@@ -353,16 +380,92 @@
   }
 
   /* =========================================================
-     DEPTH 2: FULL WORK MONOGRAPH PAGE (#/works/W-01)
+     DEPTH 2: 3-SPREAD PORTFOLIO FRAMEWORK PAGE (#/works/02)
   ========================================================= */
   function renderWorkDetail(code) {
     setActiveNav("works");
     const idx = DATA.works.findIndex((w) => w.code === code);
-    const w = DATA.works[idx >= 0 ? idx : 0];
     const safeIdx = idx >= 0 ? idx : 0;
+    const w = DATA.works[safeIdx];
     const prev = DATA.works[(safeIdx - 1 + DATA.works.length) % DATA.works.length];
     const next = DATA.works[(safeIdx + 1) % DATA.works.length];
-    let plateIdx = 0;
+
+    const infoRows = Object.entries(w.info)
+      .map(([k, v]) => `<div class="spec-row"><span class="spec-k">${k.toUpperCase()}</span><span class="spec-v">${v}</span></div>`)
+      .join("");
+
+    // Spread 2.1 Concept
+    const conceptBlock = w.spread2.conceptImage
+      ? `<div class="plate-box ${w.spread2.conceptImage.contain ? "contain" : ""}" data-zoom-src="${w.spread2.conceptImage.src}" data-zoom-cap="${w.spread2.conceptImage.caption}">
+           <img src="${w.spread2.conceptImage.src}" alt="${w.spread2.conceptImage.caption}" />
+           <div class="plate-bar"><span>${w.spread2.conceptImage.caption}</span><span>ZOOM ↗</span></div>
+         </div>
+         <p style="margin:0;font-size:14px;color:var(--ink-muted)">${w.spread2.conceptText}</p>`
+      : `<div class="draft-slot">
+           <span class="draft-slot-code">SPREAD 2.1 · CONCEPT DIAGRAM SLOT (DEVELOP)</span>
+           <h4>건축 컨셉 / 핵심 다이어그램</h4>
+           <p>${w.spread2.conceptText}</p>
+         </div>`;
+
+    // Spread 2.2 Context
+    const contextBlock = w.spread2.contextImage
+      ? `<div class="plate-box ${w.spread2.contextImage.contain ? "contain" : ""}" data-zoom-src="${w.spread2.contextImage.src}" data-zoom-cap="${w.spread2.contextImage.caption}">
+           <img src="${w.spread2.contextImage.src}" alt="${w.spread2.contextImage.caption}" />
+           <div class="plate-bar"><span>${w.spread2.contextImage.caption}</span><span>ZOOM ↗</span></div>
+         </div>`
+      : `<div class="draft-slot">
+           <span class="draft-slot-code">SPREAD 2.2 · CONTEXT DIAGRAM SLOT (DEVELOP)</span>
+           <h4>대상지 정보 · Context Diagram</h4>
+           <p>${w.spread2.contextText}</p>
+         </div>`;
+
+    // Spread 3.1 Renders
+    const renderBlock =
+      w.spread3.renderStatus === "ready" && w.spread3.renders
+        ? `<div class="${w.spread3.renders.length > 1 ? "plate-dual" : ""}">
+            ${w.spread3.renders
+              .map(
+                (r) => `
+              <div class="plate-box ${r.contain ? "contain" : ""}" data-zoom-src="${r.src}" data-zoom-cap="${r.caption}">
+                <img src="${r.src}" alt="${r.caption}" />
+                <div class="plate-bar"><span>${r.caption}</span><span>ZOOM ↗</span></div>
+              </div>
+            `
+              )
+              .join("")}
+          </div>`
+        : `<div class="draft-slot">
+             <span class="draft-slot-code">SPREAD 3.1 · RENDERING SLOT (DEVELOP)</span>
+             <h4>포인트 컬러 강조 렌더링</h4>
+             <p>${w.spread3.renderNote}</p>
+           </div>`;
+
+    // Spread 3.2 Plan & Section
+    const planSectionBlock = w.spread3.planSectionImage
+      ? `<div class="plate-box contain" data-zoom-src="${w.spread3.planSectionImage.src}" data-zoom-cap="${w.spread3.planSectionImage.caption}">
+           <img src="${w.spread3.planSectionImage.src}" alt="${w.spread3.planSectionImage.caption}" />
+           <div class="plate-bar"><span>${w.spread3.planSectionImage.caption}</span><span>ZOOM ↗</span></div>
+         </div>
+         <p style="margin:0;font-size:13.5px;color:var(--ink-muted)">${w.spread3.planSectionNote}</p>`
+      : w.spread3.planSectionStatus === "ready"
+        ? `<p style="margin:0;font-size:14px;color:var(--ink-muted)">${w.spread3.planSectionNote}</p>`
+        : `<div class="draft-slot">
+             <span class="draft-slot-code">SPREAD 3.2 · PLAN &amp; SECTION PERSPECTIVE SLOT (DEVELOP)</span>
+             <h4>평면도 · 단면 투시도 (완성도 조절 적용)</h4>
+             <p>${w.spread3.planSectionNote}</p>
+           </div>`;
+
+    // Spread 3.3 Final Model (MY DIFFERENCE)
+    const modelBlock = w.spread3.modelImage
+      ? `<div class="plate-box contain" data-zoom-src="${w.spread3.modelImage.src}" data-zoom-cap="${w.spread3.modelImage.caption}">
+           <img src="${w.spread3.modelImage.src}" alt="${w.spread3.modelImage.caption}" />
+           <div class="plate-bar"><span>${w.spread3.modelImage.caption}</span><span>ZOOM ↗</span></div>
+         </div>`
+      : `<div class="draft-slot model-focus">
+           <span class="draft-slot-code">SPREAD 3.3 · ★ MY DIFFERENCE — FINAL PHYSICAL MODEL SLOT</span>
+           <h4>최종 물리적 모형 촬영물 배치 영역</h4>
+           <p>${w.spread3.modelNote}</p>
+         </div>`;
 
     appEl.innerHTML = `
       <div class="subpage-bar">
@@ -376,39 +479,157 @@
 
       <div class="subpage-head">
         <div>
-          <div class="datum-label">${w.code} / ${w.typology} · ${w.period}</div>
+          <div class="datum-label">${w.code} / ${w.typology} · ${w.tier}</div>
           <h1>${w.title}</h1>
-          <p class="subpage-desc" style="font-family:var(--font-display)">${w.titleEn}</p>
+          <p class="subpage-desc">${w.subtitleKo}</p>
         </div>
       </div>
 
-      <div class="mono-hero" id="monoHero"></div>
+      <div class="spread-nav" id="spreadNav">
+        <button type="button" class="spread-tab active" data-target="spread-1">
+          <strong>1 · 포트폴리오 메인페이지</strong><span>1–2p · 대표 이미지 + 디자인 의도</span>
+        </button>
+        <button type="button" class="spread-tab" data-target="spread-2">
+          <strong>2 · 다음 장 (컨셉·대상지·리서치)</strong><span>3–4p · Diagram · Context</span>
+        </button>
+        <button type="button" class="spread-tab" data-target="spread-3">
+          <strong>3 · 그 다음 장 (렌더·단면·최종 모형)</strong><span>5–8p · ★ MY DIFFERENCE</span>
+        </button>
+      </div>
 
-      <div class="mono-content">
-        <aside class="mono-specs">
-          <div class="datum-label">PROJECT SPECIFICATION</div>
-          <div class="spec-row"><span class="spec-k">INDEX CODE</span><span class="spec-v">${w.code}</span></div>
-          <div class="spec-row"><span class="spec-k">TYPOLOGY</span><span class="spec-v">${w.typology}</span></div>
-          <div class="spec-row"><span class="spec-k">SITE</span><span class="spec-v">${w.site}</span></div>
-          <div class="spec-row"><span class="spec-k">PERIOD</span><span class="spec-v">${w.period}</span></div>
-          <div class="spec-row"><span class="spec-k">SCALE / FOCUS</span><span class="spec-v">${w.scale}</span></div>
-          <div class="spec-row"><span class="spec-k">ROLE</span><span class="spec-v">${w.role}</span></div>
-        </aside>
-
-        <div class="mono-body">
-          <blockquote class="pull-quote">“${w.insight}”</blockquote>
-          <div class="essay-text">
-            ${w.paragraphs.map((p) => `<p>${p}</p>`).join("")}
-          </div>
+      <!-- SPREAD 1: 포트폴리오 메인페이지 (1–2p) -->
+      <section class="spread-band" id="spread-1">
+        <aside class="spread-rail">
           <div>
-            <div class="datum-label">KEY DELIVERABLES</div>
-            <ul class="essay-list">${w.deliverables.map((d) => `<li>${d}</li>`).join("")}</ul>
+            <div class="spread-num">1</div>
+            <div class="spread-rail-title">포트폴리오<br />메인페이지</div>
+          </div>
+          <div class="spread-rail-pages">A4 기준 1–2p<br />펼쳤을 때 한 장</div>
+        </aside>
+        <div class="spread-body">
+          <div class="sub-slot">
+            <div class="slot-head">
+              <h2 class="slot-title"><span class="slot-idx">1.1</span> 대표 이미지 ‘한 장’</h2>
+              <span class="slot-status ready">READY</span>
+            </div>
+            <p class="slot-hint">렌더링 or 스케치 or 모형사진 (클릭 시 전체화면 확대)</p>
+            <div class="plate-box ${w.spread1.mainImage.contain ? "contain" : ""}" data-zoom-src="${w.spread1.mainImage.src}" data-zoom-cap="${w.spread1.mainImage.caption}">
+              <img src="${w.spread1.mainImage.src}" alt="${w.spread1.mainImage.caption}" />
+              <div class="plate-bar"><span>${w.spread1.mainImage.caption}</span><span>FULLSCREEN ↗</span></div>
+            </div>
+            ${
+              w.spread1.subImage
+                ? `<div class="plate-box" data-zoom-src="${w.spread1.subImage.src}" data-zoom-cap="${w.spread1.subImage.caption}">
+                     <img src="${w.spread1.subImage.src}" alt="${w.spread1.subImage.caption}" style="max-height:360px" />
+                     <div class="plate-bar"><span>${w.spread1.subImage.caption}</span><span>FULLSCREEN ↗</span></div>
+                   </div>`
+                : ""
+            }
+          </div>
+
+          <div class="sub-slot">
+            <div class="slot-head">
+              <h2 class="slot-title"><span class="slot-idx">1.2</span> 프로젝트 전반을 설명하는 디자인 의도 &amp; Project Information</h2>
+              <span class="slot-status ready">READY</span>
+            </div>
+            <div class="intent-grid">
+              <div class="intent-copy">
+                ${w.spread1.intent.map((p) => `<p>${p}</p>`).join("")}
+              </div>
+              <div class="info-ledger">
+                <div class="datum-label">PROJECT INFORMATION</div>
+                ${infoRows}
+              </div>
+            </div>
           </div>
         </div>
-      </div>
+      </section>
+
+      <!-- SPREAD 2: 다음 장 (3–4p) -->
+      <section class="spread-band" id="spread-2">
+        <aside class="spread-rail">
+          <div>
+            <div class="spread-num">2</div>
+            <div class="spread-rail-title">다음 장<br />컨셉 · 대상지 · 리서치</div>
+          </div>
+          <div class="spread-rail-pages">A4 기준 3–4p<br />Diagram &amp; Context</div>
+        </aside>
+        <div class="spread-body">
+          <div class="sub-slot">
+            <div class="slot-head">
+              <h2 class="slot-title"><span class="slot-idx">2.1</span> 건축 컨셉 / 다이어그램 — Diagram</h2>
+              <span class="slot-status ${w.spread2.conceptStatus === "ready" ? "ready" : "develop"}">${w.spread2.conceptStatus === "ready" ? "READY" : "TO DEVELOP"}</span>
+            </div>
+            <p class="slot-hint">프로젝트 핵심 아이디어를 직관적으로 전달하는 다이어그램</p>
+            ${conceptBlock}
+          </div>
+
+          <div class="sub-slot">
+            <div class="slot-head">
+              <h2 class="slot-title"><span class="slot-idx">2.2</span> 대상지 정보 — Context Diagram</h2>
+              <span class="slot-status ${w.spread2.contextStatus === "ready" ? "ready" : "develop"}">${w.spread2.contextStatus === "ready" ? "READY" : "TO DEVELOP"}</span>
+            </div>
+            <p class="slot-hint">프로젝트가 놓인 도시·지형적 방향과 경계 조건</p>
+            ${contextBlock}
+          </div>
+
+          <div class="sub-slot">
+            <div class="slot-head">
+              <h2 class="slot-title"><span class="slot-idx">2.3</span> 관련 리서치</h2>
+              <span class="slot-status ready">READY</span>
+            </div>
+            <p class="slot-hint">프로젝트의 의도와 프로그램 구성을 뒷받침하는 전반적인 조사</p>
+            <div class="research-grid">
+              ${w.spread2.researchItems
+                .map((it) => `<div class="research-card"><strong>${it.title}</strong><p>${it.body}</p></div>`)
+                .join("")}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SPREAD 3: 그 다음 장 (5–8p) -->
+      <section class="spread-band" id="spread-3">
+        <aside class="spread-rail">
+          <div>
+            <div class="spread-num">3</div>
+            <div class="spread-rail-title">그 다음 장<br />렌더 · 평단면 · 최종 모형</div>
+          </div>
+          <div class="spread-rail-pages">A4 기준 5–6p<br />많게는 8p까지<br /><br /><strong style="color:#ff7e67">★ MY DIFFERENCE: 모형</strong></div>
+        </aside>
+        <div class="spread-body">
+          <div class="sub-slot">
+            <div class="slot-head">
+              <h2 class="slot-title"><span class="slot-idx">3.1</span> 렌더링</h2>
+              <span class="slot-status ${w.spread3.renderStatus === "ready" ? "ready" : "develop"}">${w.spread3.renderStatus === "ready" ? "READY" : "TO DEVELOP"}</span>
+            </div>
+            <p class="slot-hint">강조하는 부분이 포인트 색상으로 잘 전달되도록 구성</p>
+            ${renderBlock}
+          </div>
+
+          <div class="sub-slot">
+            <div class="slot-head">
+              <h2 class="slot-title"><span class="slot-idx">3.2</span> 평면도 · 단면 투시도</h2>
+              <span class="slot-status ${w.spread3.planSectionStatus === "ready" ? "ready" : "develop"}">${w.spread3.planSectionStatus === "ready" ? "READY" : "TO DEVELOP"}</span>
+            </div>
+            <p class="slot-hint">프로젝트별로 컨셉이나 나의 의도(단면 실력)를 전달하는 것에 맞추어 완성도 조절</p>
+            ${planSectionBlock}
+            <div class="control-note">${DATA.framework.controlNote}</div>
+          </div>
+
+          <div class="sub-slot">
+            <div class="slot-head">
+              <h2 class="slot-title"><span class="slot-idx">3.3</span> 최종 모형 <span style="color:var(--red);font-size:13px">★ MY DIFFERENCE</span></h2>
+              <span class="slot-status ${w.spread3.modelStatus === "ready" ? "ready" : "develop"}">${w.spread3.modelStatus === "ready" ? "READY" : "MODEL SLOT"}</span>
+            </div>
+            <p class="slot-hint">디지털(3D 렌더링)은 기본 — 나의 포트폴리오 차별성은 모형에 둔다</p>
+            ${modelBlock}
+          </div>
+        </div>
+      </section>
 
       <div class="related-strip">
-        <span class="datum-label" style="margin:0">CONNECTED EXPERIENCE &amp; NOTES</span>
+        <span class="datum-label" style="margin:0">CONNECTED EXPERIENCE &amp; EXTRAWORK</span>
         <div class="related-links">
           ${w.related.map((r) => `<a href="${r.href}" class="rel-pill">${r.label} →</a>`).join("")}
         </div>
@@ -416,41 +637,27 @@
 
       <div class="pager-bar">
         <a href="#/works/${prev.code}" class="pager-link">
-          <span>← PREV WORK (${prev.code})</span>
+          <span>← PREV PROJECT (${prev.code})</span>
           <span class="pager-sub">${prev.title}</span>
         </a>
         <a href="#/works" class="pager-center">ALL WORKS</a>
         <a href="#/works/${next.code}" class="pager-link right">
-          <span>NEXT WORK (${next.code}) →</span>
+          <span>NEXT PROJECT (${next.code}) →</span>
           <span class="pager-sub">${next.title}</span>
         </a>
       </div>
     `;
 
-    function drawPlate(pIdx) {
-      plateIdx = pIdx;
-      const p = w.plates[pIdx];
-      const hero = document.getElementById("monoHero");
-      hero.innerHTML = `
-        <div class="mono-stage ${p.containDefault ? "is-contain" : ""}" id="monoStage" title="클릭하여 원본 해상도 확대">
-          <img src="${p.src}" alt="${p.caption}" />
-        </div>
-        <div class="mono-plate-bar">
-          <span class="plate-caption">${p.caption} · 클릭 시 전체화면 확대</span>
-          <div class="plate-thumbs">
-            ${w.plates
-              .map((_, i) => `<button type="button" class="plate-thumb-btn ${i === pIdx ? "active" : ""}" data-pi="${i}">PLATE 0${i + 1}</button>`)
-              .join("")}
-            <button type="button" class="plate-thumb-btn" id="openZoomBtn">FULLSCREEN ↗</button>
-          </div>
-        </div>
-      `;
-      document.getElementById("monoStage").addEventListener("click", () => openLightbox(p.src, p.caption));
-      document.getElementById("openZoomBtn").addEventListener("click", () => openLightbox(p.src, p.caption));
-      hero.querySelectorAll("[data-pi]").forEach((b) => b.addEventListener("click", () => drawPlate(Number(b.dataset.pi))));
-    }
+    bindZoomables();
 
-    drawPlate(0);
+    document.querySelectorAll("#spreadNav .spread-tab").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#spreadNav .spread-tab").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        const target = document.getElementById(btn.dataset.target);
+        if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    });
   }
 
   /* =========================================================
@@ -525,7 +732,7 @@
         <div class="cv-col">
           <div class="datum-label">TOOLS &amp; 5-YEAR ROADMAP</div>
           <div class="spec-row"><span class="spec-k">DESIGN TOOLS</span><span class="spec-v">SketchUp · AutoCAD · Rhino · Enscape / V-Ray · Photoshop · Illustrator · InDesign</span></div>
-          <div class="spec-row"><span class="spec-k">PHYSICAL</span><span class="spec-v">열선 스티로폼 모형 · 1/500 매스 스터디 · 1/50 벽체 모형 · 인테리어 현장 보수</span></div>
+          <div class="spec-row"><span class="spec-k">PHYSICAL MODEL</span><span class="spec-v">열선 스티로폼 모형 · 1/500 매스 스터디 · 1/50 벽체 모형 · 인테리어 현장 보수</span></div>
           <div style="margin-top:20px">
             <div class="datum-label">5-YEAR LICENSE PLAN</div>
             <div class="roadmap-strip">
@@ -608,10 +815,10 @@
 
       <div class="subpage-head">
         <div>
-          <div class="datum-label">04 / EXTRAWORK — 작품 밖의 건축적 태도와 리서치</div>
+          <div class="datum-label">04 / EXTRAWORK — Competition · Drawing · Physical Study · Research</div>
           <h1>EXTRAWORK &amp; ARCHIVE [04]</h1>
           <p class="subpage-desc">
-            작품 결과물과 실무 이력 사이를 잇는 이론 연구, 크리틱 기록, 동아리·공모전 회고, 그리고 2027 졸업전시 리서치 아카이브입니다.
+            포트폴리오 목차의 Extra Works(공모전 · 드로잉/이론 · 모형 스터디 · 동아리/졸업전시 리서치)를 작품 및 실무 이력과 유기적으로 연결했습니다.
           </p>
         </div>
       </div>
@@ -630,7 +837,7 @@
             <div class="j-keywords">
               ${ex.keywords.map((k) => `<span class="j-chip">${k}</span>`).join("")}
             </div>
-            <div class="j-read">ENTER ARCHIVE NOTE →</div>
+            <div class="j-read">ENTER ARCHIVE →</div>
           </a>
         `
           )
@@ -640,7 +847,7 @@
   }
 
   /* =========================================================
-     DEPTH 2: EXTRAWORK READER (#/extrawork/EX-01)
+     DEPTH 2: EXTRAWORK DETAIL (#/extrawork/EX-01)
   ========================================================= */
   function renderExtraworkDetail(code) {
     setActiveNav("extrawork");
@@ -670,6 +877,15 @@
           </div>
         </div>
 
+        ${
+          ex.image
+            ? `<div class="plate-box contain" data-zoom-src="${ex.image}" data-zoom-cap="${ex.title}">
+                 <img src="${ex.image}" alt="${ex.title}" />
+                 <div class="plate-bar"><span>${ex.title}</span><span>FULLSCREEN ↗</span></div>
+               </div>`
+            : ""
+        }
+
         <blockquote class="pull-quote">${ex.quote}</blockquote>
 
         ${ex.sections
@@ -693,16 +909,18 @@
 
       <div class="pager-bar">
         <a href="#/extrawork/${prev.code}" class="pager-link">
-          <span>← PREV NOTE (${prev.code})</span>
+          <span>← PREV (${prev.code})</span>
           <span class="pager-sub">${prev.title}</span>
         </a>
         <a href="#/extrawork" class="pager-center">ALL EXTRAWORK</a>
         <a href="#/extrawork/${next.code}" class="pager-link right">
-          <span>NEXT NOTE (${next.code}) →</span>
+          <span>NEXT (${next.code}) →</span>
           <span class="pager-sub">${next.title}</span>
         </a>
       </div>
     `;
+
+    bindZoomables();
   }
 
   /* =========================================================
@@ -717,7 +935,7 @@
             <div class="datum-label" style="color:#8b8b82">05 / CONTACT</div>
             <h1 class="contact-big">MINATELIER</h1>
             <p style="color:#b5b5ad;max-width:460px;font-size:15px">
-              건축설계 신입 채용 및 포트폴리오·프로젝트 협업 문의.<br />
+              KIM SEON MIN · Architectural Portfolio (Design in 2023–2027).<br />
               도면과 모형, 3D로 팀의 설계 시간을 줄이고 공간의 본질을 구현하는 설계자로 합류하겠습니다.
             </p>
           </div>
@@ -730,7 +948,7 @@
           <div>
             <div class="datum-label" style="color:#8b8b82">DIRECT INFORMATION</div>
             <ul class="contact-list">
-              <li><span class="c-k">NAME</span><span>김선민 (Kim Sunmin)</span></li>
+              <li><span class="c-k">NAME</span><span>김선민 (KIM SEON MIN)</span></li>
               <li><span class="c-k">SCHOOL</span><span>공주대학교 건축학과 5학년</span></li>
               <li><span class="c-k">EMAIL</span><button type="button" class="c-copy" id="copyEmailBtn">arckismk@naver.com [COPY]</button></li>
               <li><span class="c-k">LOCATION</span><span>Seoul / Gongju, South Korea</span></li>
@@ -738,7 +956,7 @@
           </div>
 
           <div style="font-family:var(--font-mono);font-size:11px;color:#8b8b82">
-            01 ABOUT · 02 WORKS · 03 EXPERIENCE · 04 EXTRAWORK<br />
+            01 ABOUT · 02 WORKS (3-SPREAD FRAMEWORK) · 03 EXPERIENCE · 04 EXTRAWORK<br />
             © 2026 MINATELIER. All rights reserved.
           </div>
         </div>
@@ -756,25 +974,18 @@
   }
 
   /* =========================================================
-     ROUTER DISPATCH
+     ROUTER
   ========================================================= */
   function route() {
     const { section, id } = parseRoute();
     window.scrollTo({ top: 0, behavior: "instant" });
 
-    if (section === "about") {
-      renderAbout();
-    } else if (section === "works") {
-      id ? renderWorkDetail(id) : renderWorksList();
-    } else if (section === "experience") {
-      id ? renderExperienceDetail(id) : renderExperienceList();
-    } else if (section === "extrawork") {
-      id ? renderExtraworkDetail(id) : renderExtraworkList();
-    } else if (section === "contact") {
-      renderContact();
-    } else {
-      renderLobby();
-    }
+    if (section === "about") renderAbout();
+    else if (section === "works") id ? renderWorkDetail(id) : renderWorksList();
+    else if (section === "experience") id ? renderExperienceDetail(id) : renderExperienceList();
+    else if (section === "extrawork") id ? renderExtraworkDetail(id) : renderExtraworkList();
+    else if (section === "contact") renderContact();
+    else renderLobby();
   }
 
   document.getElementById("lightboxClose").addEventListener("click", closeLightbox);
