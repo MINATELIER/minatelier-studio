@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MINATELIER — Architecture, Research &amp; Archive</title>
+  <meta name="description" content="MINATELIER — 김선민 건축 아뜰리에. WORKS, JOURNAL (Louis Kahn & Architecture Research), ABOUT, CONTACT." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Sans+KR:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- FIXED SWISS HEADER -->
+  <header class="site-header">
+    <div class="header-grid">
+      <a href="#top" class="studio-logo">
+        <span class="logo-dot" aria-hidden="true"></span>
+        <span class="logo-word">MINATELIER</span>
+        <span class="logo-sub">ARCH · RESEARCH</span>
+      </a>
+
+      <nav class="site-nav" aria-label="주 메뉴">
+        <a href="#works">WORKS <span class="nav-count" id="navWorksCount">[06]</span></a>
+        <a href="#journal">JOURNAL <span class="nav-count" id="navJournalCount">[04]</span></a>
+        <a href="#about">ABOUT</a>
+        <a href="#contact">CONTACT</a>
+      </nav>
+
+      <div class="header-meta">
+        <span class="meta-coords">37°33'N 126°58'E</span>
+        <span class="meta-sep">/</span>
+        <span class="meta-clock" id="seoulClock">SEOUL --:--</span>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- 00 / MASTHEAD -->
+    <section class="masthead">
+      <div class="masthead-grid">
+        <div class="masthead-left">
+          <div class="datum-label">00 / STUDIO STATEMENT · ARCHITECTURE AS SOCIAL TECHNIQUE &amp; COMMONNESS</div>
+          <h1 class="display-title">
+            LIGHT, SILENCE<br />
+            &amp; COMMONNESS.
+          </h1>
+          <p class="display-ko">
+            건축은 기능이 전부가 아니다.<br />
+            도면 위의 선을 현장의 구축과 사람의 일상으로 번역하며,<br />
+            모두가 우연히 마주치고 스스로 선택할 수 있는 <strong>공동성(Commonness)</strong>의 공간을 탐구합니다.
+          </p>
+          <div class="masthead-actions">
+            <a href="#works" class="swiss-btn swiss-btn-dark">SELECTED WORKS ↓</a>
+            <a href="#journal" class="swiss-btn">RESEARCH JOURNAL (LOUIS KAHN) →</a>
+          </div>
+        </div>
+
+        <aside class="masthead-right">
+          <div class="spec-ledger">
+            <div class="ledger-row">
+              <span class="ledger-k">STUDIO</span>
+              <span class="ledger-v">MINATELIER (김선민)</span>
+            </div>
+            <div class="ledger-row">
+              <span class="ledger-k">BASE</span>
+              <span class="ledger-v">SEOUL / GONGJU, KR</span>
+            </div>
+            <div class="ledger-row">
+              <span class="ledger-k">DISCIPLINE</span>
+              <span class="ledger-v">PUBLIC · HOUSING · MODEL · RESEARCH</span>
+            </div>
+            <div class="ledger-row">
+              <span class="ledger-k">EXPERIENCE</span>
+              <span class="ledger-v">HAEAN · EZNA · LIGAON · SITE</span>
+            </div>
+            <div class="ledger-row">
+              <span class="ledger-k">ARCHIVE</span>
+              <span class="ledger-v">2023 — 2026 (ONGOING)</span>
+            </div>
+          </div>
+
+          <div class="quote-plate" id="quotePlate">
+            <div class="quote-plate-top">
+              <span class="datum-label" style="margin:0">FIELD NOTE EXCERPT</span>
+              <button type="button" class="mini-cycle-btn" id="nextQuoteBtn" aria-label="다음 노트 보기">NEXT NOTE ↻</button>
+            </div>
+            <blockquote id="mastheadQuote"></blockquote>
+            <div class="quote-source" id="mastheadQuoteSrc"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 01 / WORKS -->
+    <section id="works" class="band">
+      <div class="band-header">
+        <div class="band-title-wrap">
+          <span class="band-index">01</span>
+          <h2>WORKS</h2>
+          <span class="band-sub">PRACTICE · FIELD TECTONICS · ACADEMIC STUDIO</span>
+        </div>
+
+        <div class="works-controls">
+          <div class="filter-strip" id="worksFilterBar" role="tablist" aria-label="작품 카테고리 필터">
+            <button type="button" class="strip-btn active" data-cat="all">ALL</button>
+            <button type="button" class="strip-btn" data-cat="practice">PRACTICE</button>
+            <button type="button" class="strip-btn" data-cat="tectonics">FIELD &amp; TECTONICS</button>
+            <button type="button" class="strip-btn" data-cat="studio">STUDIO</button>
+          </div>
+          <div class="view-switch" role="group" aria-label="보기 방식 전환">
+            <button type="button" class="view-btn active" data-view="grid">GRID</button>
+            <button type="button" class="view-btn" data-view="index">INDEX</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- GRID VIEW -->
+      <div class="works-grid" id="worksGrid"></div>
+
+      <!-- INDEX VIEW (SoA / Mass Studies Ledger Table) -->
+      <div class="works-index hidden" id="worksIndex">
+        <table class="index-table">
+          <thead>
+            <tr>
+              <th>NO.</th>
+              <th>YEAR</th>
+              <th>PROJECT TITLE</th>
+              <th>TYPOLOGY</th>
+              <th>OFFICE / CONTEXT</th>
+              <th>LOCATION</th>
+              <th>ROLE</th>
+            </tr>
+          </thead>
+          <tbody id="worksIndexBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 02 / JOURNAL -->
+    <section id="journal" class="band band-stone">
+      <div class="band-header">
+        <div class="band-title-wrap">
+          <span class="band-index">02</span>
+          <h2>JOURNAL &amp; RESEARCH</h2>
+          <span class="band-sub">BOOK STUDIES · LOUIS KAHN NOTES · JAPAN TRAVEL ARCHIVE</span>
+        </div>
+        <div class="datum-label" style="margin:0">CLICK ANY ENTRY TO READ FULL ARCHIVE NOTE</div>
+      </div>
+
+      <div class="journal-grid" id="journalGrid"></div>
+    </section>
+
+    <!-- 03 / ABOUT -->
+    <section id="about" class="band">
+      <div class="band-header">
+        <div class="band-title-wrap">
+          <span class="band-index">03</span>
+          <h2>ABOUT &amp; PRACTICE CV</h2>
+          <span class="band-sub">PHILOSOPHY · CHRONOLOGY · CAPABILITIES</span>
+        </div>
+      </div>
+
+      <div class="about-grid">
+        <div class="about-essay">
+          <div class="datum-label">ARCHITECTURAL STATEMENT</div>
+          <h3>“어떻게 하면 시설(Institution)을<br />사람의 삶에 맞게 새롭게 만들 것인가?”</h3>
+          <p>
+            <strong>MINATELIER</strong>는 공주대학교 건축학과 5학년에 재학 중인 김선민의 개인 건축 작업과 리서치 아카이브입니다.
+            화려한 조형보다 <em>측정 가능한 구축(Measurable)</em>과 <em>측정할 수 없는 공간의 울림(Immeasurable)</em> 사이의 균형을 탐구합니다.
+          </p>
+          <p>
+            아파트 건설현장의 전기 보조로 도면이 실제 시공으로 번역되는 물리적 무게를 처음 체감했고,
+            광주 리가온 건축의 서산 학교 5개동 프로젝트에서 공공 동선과 학생 동선을 분리하면서도 열린 공간을 구성하는 원리를 배웠습니다.
+            이후 서울 해안건축사사무소에서 공동주택 신축의 전방위 실무를, 세종 EZNA에서 건축·인테리어 모형과 프로젝트 완성의 밀도를 훈련하며
+            현장과 설계실, 그리고 매주 이어가는 독서·답사 기록을 하나의 언어로 엮어가고 있습니다.
+          </p>
+
+          <div class="principles-grid">
+            <div class="principle-cell">
+              <span class="p-num">P.01</span>
+              <h4>COMMONNESS (공동성)</h4>
+              <p>강제된 커뮤니티가 아니라, 사람들이 우연히 마주치고 스스로 선택해 머물 수 있는 가능성을 열어두는 공간.</p>
+            </div>
+            <div class="principle-cell">
+              <span class="p-num">P.02</span>
+              <h4>FUNCTION &lt; DESIRE</h4>
+              <p>단순한 편리와 효율을 넘어, 공간 안에서 인간이 무엇을 바라고 어떻게 존재할 것인가를 질문하는 설계.</p>
+            </div>
+            <div class="principle-cell">
+              <span class="p-num">P.03</span>
+              <h4>HONEST TECTONICS</h4>
+              <p>도면의 선 하나가 현장의 재료·공정·타 공종과 정직하게 맞물리도록 모형과 디테일로 끝까지 검증하는 태도.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="about-cv">
+          <div class="cv-block">
+            <div class="datum-label">EDUCATION</div>
+            <div class="cv-row">
+              <span class="cv-year">2020 — 2028</span>
+              <div class="cv-desc">
+                <strong>공주대학교 건축학과 (5년제 · 5학년 재학)</strong>
+                <span>B.Arch Candidate · Kongju National University</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="cv-block">
+            <div class="datum-label">PRACTICE &amp; FIELD EXPERIENCE</div>
+            <div class="cv-row">
+              <span class="cv-year">2026.09 — NOW</span>
+              <div class="cv-desc">
+                <strong>세종 EZNA (학과 교수님 운영 건축사사무소)</strong>
+                <span>건축·인테리어 모형 제작, 프로젝트 협업 지원, 건축용어·2D/3D 표현 훈련</span>
+              </div>
+            </div>
+            <div class="cv-row">
+              <span class="cv-year">2026.06 — 08</span>
+              <div class="cv-desc">
+                <strong>서울 해안건축사사무소 (인턴)</strong>
+                <span>아파트 공동주택 신축 — CAD 도면, 3D 모델링, 아이디어 회의, 참고사례 조사·분석, 모형 제작</span>
+              </div>
+            </div>
+            <div class="cv-row">
+              <span class="cv-year">2024.06 — 07</span>
+              <div class="cv-desc">
+                <strong>광주 리가온 건축 (인턴)</strong>
+                <span>서산 학교 신축 설계 5개동 3D 모델링 지원, 최종 이미지 조경·사람 세팅</span>
+              </div>
+            </div>
+            <div class="cv-row">
+              <span class="cv-year">2023.07 / 2024.12</span>
+              <div class="cv-desc">
+                <strong>아파트 건설현장 (총 2개월)</strong>
+                <span>전기 업무 보조 — 설계 도면의 시공 구현 과정 및 타 공종 현장 체감</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="cv-block">
+            <div class="datum-label">RESEARCH &amp; ACTIVITIES</div>
+            <div class="cv-row">
+              <span class="cv-year">2024 — 2026</span>
+              <div class="cv-desc">
+                <strong>건축 답사 · STUDY 동아리</strong>
+                <span>답사 계획, 스터디 커리큘럼 기획, 건축 서적 스터디, 프로젝트 상호 평가</span>
+              </div>
+            </div>
+            <div class="cv-row">
+              <span class="cv-year">ONGOING</span>
+              <div class="cv-desc">
+                <strong>건축 연구실 활동 &amp; 일본 건축여행</strong>
+                <span>교수님 업무 지원, 매주 1회 책 스터디(루이스 칸 등), 일본 건축 답사 스케치·기록</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="cv-block">
+            <div class="datum-label">5-YEAR LICENSE &amp; GROWTH ROADMAP</div>
+            <div class="roadmap-strip">
+              <span>01 건축기사</span>
+              <span class="arrow">→</span>
+              <span>02 TOEFL</span>
+              <span class="arrow">→</span>
+              <span>03 건축사 (KIRA)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 / CONTACT -->
+    <section id="contact" class="band band-dark">
+      <div class="contact-grid">
+        <div class="contact-col">
+          <div class="datum-label datum-dark">04 / CONTACT</div>
+          <h2 class="contact-title">MINATELIER</h2>
+          <p class="contact-note">
+            설계 실무, 프로젝트 협업, 건축 리서치 및 포트폴리오 문의.<br />
+            서울 중심 건축사사무소 실무 합류를 준비하고 있습니다.
+          </p>
+        </div>
+
+        <div class="contact-col">
+          <div class="datum-label datum-dark">DIRECT CHANNELS</div>
+          <ul class="contact-list">
+            <li>
+              <span class="c-k">EMAIL</span>
+              <button type="button" class="c-copy" id="copyEmailBtn">arckismk@naver.com [COPY]</button>
+            </li>
+            <li>
+              <span class="c-k">GITHUB</span>
+              <a href="https://github.com/MINATELIER" target="_blank" rel="noopener noreferrer">github.com/MINATELIER ↗</a>
+            </li>
+            <li>
+              <span class="c-k">BASE</span>
+              <span>Seoul / Gongju, South Korea</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="contact-col">
+          <div class="datum-label datum-dark">COLOPHON</div>
+          <p class="colophon-text">
+            Set in Space Grotesk, Noto Sans KR &amp; IBM Plex Mono.<br />
+            Constructed on a 1px Swiss Architectural Grid.<br />
+            © 2026 MINATELIER (Kim Sunmin). All rights reserved.
+          </p>
+          <a href="#top" class="back-top">BACK TO TOP ↑</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- MONOGRAPH DETAIL MODAL (WORKS & JOURNAL) -->
+  <div class="modal-backdrop hidden" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-sheet">
+      <div class="modal-topbar">
+        <div class="modal-code" id="modalCode">W-01 / MONOGRAPH</div>
+        <div class="modal-nav-group">
+          <button type="button" class="modal-btn" id="modalPrevBtn">← PREV</button>
+          <button type="button" class="modal-btn" id="modalNextBtn">NEXT →</button>
+          <button type="button" class="modal-btn modal-close" id="modalCloseBtn">CLOSE [ESC]</button>
+        </div>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="./data.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
