@@ -394,12 +394,25 @@
       .map(([k, v]) => `<div class="spec-row"><span class="spec-k">${k.toUpperCase()}</span><span class="spec-v">${v}</span></div>`)
       .join("");
 
+    // Helper for rendering 1 or multiple plates
+    const renderPlateList = (arr) =>
+      `<div class="${arr.length > 1 ? "plate-dual" : ""}">
+        ${arr
+          .map(
+            (img) => `
+          <div class="plate-box ${img.contain ? "contain" : ""}" data-zoom-src="${img.src}" data-zoom-cap="${img.caption}">
+            <img src="${img.src}" alt="${img.caption}" />
+            <div class="plate-bar"><span>${img.caption}</span><span>ZOOM ↗</span></div>
+          </div>
+        `
+          )
+          .join("")}
+      </div>`;
+
     // Spread 2.1 Concept
-    const conceptBlock = w.spread2.conceptImage
-      ? `<div class="plate-box ${w.spread2.conceptImage.contain ? "contain" : ""}" data-zoom-src="${w.spread2.conceptImage.src}" data-zoom-cap="${w.spread2.conceptImage.caption}">
-           <img src="${w.spread2.conceptImage.src}" alt="${w.spread2.conceptImage.caption}" />
-           <div class="plate-bar"><span>${w.spread2.conceptImage.caption}</span><span>ZOOM ↗</span></div>
-         </div>
+    const conceptArr = w.spread2.conceptImages || (w.spread2.conceptImage ? [w.spread2.conceptImage] : null);
+    const conceptBlock = conceptArr
+      ? `${renderPlateList(conceptArr)}
          <p style="margin:0;font-size:14px;color:var(--ink-muted)">${w.spread2.conceptText}</p>`
       : `<div class="draft-slot">
            <span class="draft-slot-code">SPREAD 2.1 · CONCEPT DIAGRAM SLOT (DEVELOP)</span>
@@ -408,11 +421,9 @@
          </div>`;
 
     // Spread 2.2 Context
-    const contextBlock = w.spread2.contextImage
-      ? `<div class="plate-box ${w.spread2.contextImage.contain ? "contain" : ""}" data-zoom-src="${w.spread2.contextImage.src}" data-zoom-cap="${w.spread2.contextImage.caption}">
-           <img src="${w.spread2.contextImage.src}" alt="${w.spread2.contextImage.caption}" />
-           <div class="plate-bar"><span>${w.spread2.contextImage.caption}</span><span>ZOOM ↗</span></div>
-         </div>`
+    const contextArr = w.spread2.contextImages || (w.spread2.contextImage ? [w.spread2.contextImage] : null);
+    const contextBlock = contextArr
+      ? `${renderPlateList(contextArr)}`
       : `<div class="draft-slot">
            <span class="draft-slot-code">SPREAD 2.2 · CONTEXT DIAGRAM SLOT (DEVELOP)</span>
            <h4>대상지 정보 · Context Diagram</h4>
